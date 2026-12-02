@@ -3,6 +3,8 @@ import { loadCredentials } from '../../configs/environment.js';
 import { MainPage } from '../../pages/mainPage.js';
 import { LoginPopupPage } from '../../pages/loginPopupPage.js';
 import { ProfilePage } from '../../pages/profilePage.js';
+import { RegistrationPage } from '../../pages/registrationPage.js';
+import { createUserData } from '../../helpers/userData.js';
 
 test('Пустая форма', async ({ page }) => {
   // Arrange
@@ -31,4 +33,25 @@ test('Вход через API', async ({ authedPage }) => {
   // Assert
   await expect(authedPage).toHaveURL(/\/my\/profile$/);
   await expect(profilePage.email).toHaveText(email);
+});
+
+test('Регистрация', async ({ page }) => {
+  // Arrange
+  const user = createUserData();
+  const mainPage = new MainPage(page);
+  const loginPopup = new LoginPopupPage(page);
+  const registrationPage = new RegistrationPage(page);
+  const profilePage = new ProfilePage(page);
+  await mainPage.open();
+  await mainPage.openLogin();
+  await loginPopup.openRegistration();
+
+  // Act
+  await registrationPage.fill(user);
+  await registrationPage.submit();
+  await mainPage.openProfile();
+
+  // Assert
+  await expect(page).toHaveURL(/\/my\/profile$/);
+  await expect(profilePage.email).toHaveText(user.email);
 });
