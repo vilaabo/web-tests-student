@@ -67,6 +67,37 @@ npm run report
 
 Все пять TODO относятся к одному тесту. Локаторы найдите самостоятельно в DevTools. Подробности и критерии готовности — в [задании первой практики](docs/01-first-test.md).
 
+## Практика по архитектуре
+
+### Модули
+
+| Модуль | Назначение |
+| --- | --- |
+| `pages/basePage.js` | `BasePage` хранит `page` текущего теста, `open(path)` открывает путь относительно `baseURL` |
+| `pages/mainPage.js` | `MainPage`: `openLogin()` открывает форму входа, `openProfile()` открывает профиль через меню пользователя |
+| `pages/loginPopupPage.js` | `LoginPopupPage`: локаторы попапа входа и ошибок, `submit()` и `openRegistration()` |
+| `pages/profilePage.js` | `ProfilePage`: локатор email в профиле |
+| `pages/registrationPage.js` | `RegistrationPage`: локаторы формы регистрации, `fill(user)` и `submit()` |
+| `helpers/auth.js` | `login()` входит через `POST /api/v1/auth/login`, `applyAuthToLocalStorage()` записывает сессию в localStorage |
+| `helpers/userData.js` | `createUserData()` возвращает данные нового пользователя с уникальным email |
+| `fixtures/auth.fixture.js` | расширенный `test` с фикстурой `authedPage`: страница уже авторизованного пользователя |
+| `configs/environment.js` | читает `.env`, если он есть; экспортирует `baseURL` и `loadCredentials()` |
+| `tests/practice/login.spec.js` | тесты «Пустая форма», «Вход через API» и «Регистрация» |
+
+### Команды
+
+```bash
+cp .env.example .env
+npm test -- tests/practice
+npm test -- tests/practice -g 'Пустая форма'
+npm test -- tests/practice -g 'Вход через API'
+npm test -- tests/practice -g 'Регистрация'
+npm test -- tests/practice --repeat-each=3
+npm run report
+```
+
+В `.env` укажите `E2E_USER_EMAIL` и `E2E_USER_PASSWORD` учебного аккаунта Testboard.
+
 ## Сохранение работы
 
 После выполнения задания проверьте состав изменений, создайте коммит и отправьте его в свой форк:
