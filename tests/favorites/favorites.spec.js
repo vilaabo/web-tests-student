@@ -29,7 +29,8 @@ test('Добавление в избранное из каталога', async (
   await expect(catalogPage.card(ad.id).favoriteButton).toHaveAttribute('aria-pressed', 'true');
   await favoritesPage.open();
   await expect(favoritesPage.cards).toHaveCount(1);
-  await expect(favoritesPage.card(ad.id).title).toHaveText(ad.title);
+  await expect(favoritesPage.firstCard.title).toHaveText(ad.title);
+  await expect(favoritesPage.firstCard.link).toHaveAttribute('href', `/advertisements/${ad.id}`);
 });
 
 test('Избранное сохраняется после обновления страницы', async ({ page, createAd }) => {
@@ -43,7 +44,7 @@ test('Избранное сохраняется после обновления 
   await expect(favoritesPage.cards).toHaveCount(1);
 
   // Act
-  await page.reload();
+  await favoritesPage.reload();
 
   // Assert
   await expect(favoritesPage.card(ad.id).title).toHaveText(ad.title);
@@ -60,7 +61,7 @@ test('Удаление из избранного', async ({ page, createAd }) =>
   await favoritesPage.open();
 
   // Act
-  await favoritesPage.card(ad.id).favoriteButton.click();
+  await favoritesPage.removeFromFavorites(ad);
 
   // Assert
   await expect(favoritesPage.cards).toHaveCount(0);

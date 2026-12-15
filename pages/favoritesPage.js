@@ -10,10 +10,15 @@ export class FavoritesPage extends BasePage {
     this.emptyMessage = page.locator('main h3:not([data-marker])');
     this.searchInput = page.locator('[data-marker="favorites-search"]');
     this.cards = page.locator('[data-marker="advertisement-card"]');
+    this.firstCard = new AdCard(this.cards.first());
   }
 
   async open() {
     await super.open('/favorites');
+  }
+
+  async removeFromFavorites(ad) {
+    await this.card(ad.id).favoriteButton.click();
   }
 
   async search(text) {

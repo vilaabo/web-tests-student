@@ -40,6 +40,7 @@ test('Публикация объявления', async ({ authedPage, createdAd
   await expect(adPage.price).toHaveText(`${ad.price} ₽`);
   await expect(adPage.quantity).toHaveText(`В наличии ${ad.quantity} шт.`);
   await expect(adPage.photo).toBeVisible();
+  await expect(adPage.photo, 'Фотография должна загрузиться').not.toHaveJSProperty('naturalWidth', 0);
 });
 
 test('Объявление без обязательных полей', async ({ authedPage }) => {

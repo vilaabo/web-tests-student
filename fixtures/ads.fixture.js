@@ -10,11 +10,20 @@ export const test = base.extend({
 
     await use(ids);
 
+    // Ошибка на одном объявлении не должна мешать удалить остальные.
+    const errors = [];
     for (const id of ids) {
-      const ad = await adsApi.getAd(request, id);
-      if (ad.user_id === auth.user.id) {
-        await adsApi.deleteAd(request, auth.token, id);
+      try {
+        const ad = await adsApi.getAd(request, id);
+        if (ad.user_id === auth.user.id) {
+          await adsApi.deleteAd(request, auth.token, id);
+        }
+      } catch (error) {
+        errors.push(`${id}: ${error.message}`);
       }
+    }
+    if (errors.length > 0) {
+      throw new Error('Не удалось удалить объявления теста. ' + errors.join('; '));
     }
   },
 
