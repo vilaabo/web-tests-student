@@ -6,6 +6,7 @@ export class MainPage extends BasePage {
     this.loginButton = page.locator('[data-marker="login-button-desktop"]');
     this.userMenuButton = page.locator('[data-marker="user-menu-button"]');
     this.profileLink = page.locator('[data-marker="profile-link"]');
+    this.myAdsLink = page.locator('[data-marker="my-ads-dropdown-link"]');
   }
 
   async openLogin() {
@@ -15,5 +16,10 @@ export class MainPage extends BasePage {
   async openProfile() {
     await this.userMenuButton.click();
     await this.profileLink.click();
+  }
+
+  async openMyAds() {
+    await this.userMenuButton.click();
+    await this.myAdsLink.click();
   }
 }
