@@ -10,7 +10,9 @@ test('Пустое избранное', async ({ page }) => {
   await favoritesPage.open();
 
   // Assert
+  await expect(favoritesPage.title).toBeVisible();
   await expect(favoritesPage.title).toHaveText('Избранное');
+  await expect(favoritesPage.emptyMessage).toBeVisible();
   await expect(favoritesPage.emptyMessage).toHaveText('В избранном пока пусто');
   await expect(favoritesPage.cards).toHaveCount(0);
 });
@@ -65,6 +67,7 @@ test('Удаление из избранного', async ({ page, createAd }) =>
 
   // Assert
   await expect(favoritesPage.cards).toHaveCount(0);
+  await expect(favoritesPage.emptyMessage).toBeVisible();
   await expect(favoritesPage.emptyMessage).toHaveText('В избранном пока пусто');
   await catalogPage.open();
   await catalogPage.search(ad.title);
@@ -88,6 +91,7 @@ test('Поиск в избранном без совпадений', async ({ pa
 
   // Assert
   await expect(favoritesPage.cards).toHaveCount(0);
+  await expect(favoritesPage.emptyMessage).toBeVisible();
   await expect(favoritesPage.emptyMessage).toHaveText('В избранном пока пусто');
 
   // Act

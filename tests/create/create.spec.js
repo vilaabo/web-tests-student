@@ -52,8 +52,11 @@ test('Объявление без обязательных полей', async ({
   await createAdPage.submit();
 
   // Assert
+  await expect(createAdPage.titleError).toBeVisible();
   await expect(createAdPage.titleError).toHaveText('Введите название объявления');
+  await expect(createAdPage.descriptionError).toBeVisible();
   await expect(createAdPage.descriptionError).toHaveText('Добавьте описание');
+  await expect(createAdPage.photoError).toBeVisible();
   await expect(createAdPage.photoError).toHaveText('Загрузите хотя бы одну фотографию');
   await expect(authedPage).toHaveURL(/\/advertisements\/create$/);
   await expect(createAdPage.form).toBeVisible();
@@ -72,6 +75,7 @@ test('Цена выше максимальной', async ({ authedPage }) => {
   await createAdPage.submit();
 
   // Assert
+  await expect(createAdPage.priceError).toBeVisible();
   await expect(createAdPage.priceError).toHaveText('Цена не должна превышать 1 000 000 ₽');
   await expect(authedPage).toHaveURL(/\/advertisements\/create$/);
   await expect(createAdPage.titleInput).toHaveValue(ad.title);
@@ -95,6 +99,7 @@ test('Количество выше максимального', async ({ authed
   await createAdPage.submit();
 
   // Assert
+  await expect(createAdPage.quantityError).toBeVisible();
   await expect(createAdPage.quantityError).toHaveText('Количество не должно превышать 100');
   await expect(authedPage).toHaveURL(/\/advertisements\/create$/);
   await expect(createAdPage.titleInput).toHaveValue(ad.title);
@@ -115,5 +120,6 @@ test('Форма объявления недоступна гостю', async ({
 
   // Assert
   await expect(page).toHaveURL(/\/auth\/login$/);
+  await expect(loginPage.title).toBeVisible();
   await expect(loginPage.title).toHaveText('Вход в аккаунт');
 });
